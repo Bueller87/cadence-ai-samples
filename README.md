@@ -2,6 +2,13 @@
 
 `cadence-ai-samples` is a collection of independently runnable AI workflow examples built with [Cadence](https://cadenceworkflow.io/) durable workflow orchestration.
 
+## Concepts and Recipes
+
+This repository organizes examples into two tracks:
+
+- **[Concepts](concepts/README.md):** An experimental teaching track of very small, numbered, independently runnable examples that introduce one idea at a time from a hello-world starting point.
+- **[Recipes](#run-a-recipe):** Independently runnable, scenario-oriented AI workflow samples. Start with the two-step Recipe path below.
+
 ## Start here
 
 If you are new to this repository, follow this two-step path before exploring the rest of the catalog:
@@ -28,11 +35,12 @@ Cadence Web is normally available at <http://localhost:8088>. Once the server is
 ./scripts/explore.sh
 ```
 
-The Local Samples Explorer opens the current checkout on a loopback address. It
-needs Python 3.10+ with venv support. On first launch, it creates
-`tools/explorer/.venv` and downloads the pinned PyYAML dependency; later launches
-reuse that environment. The first launch therefore needs package-download
-access.
+The Local Samples Explorer opens the current checkout on a loopback address and
+discovers **Recipes** under `recipes/` rather than **Concepts** under
+`concepts/`. It needs Python 3.10+ with venv support. On first launch, it
+creates `tools/explorer/.venv` and downloads the pinned PyYAML dependency;
+later launches reuse that environment. The first launch therefore needs
+package-download access.
 
 Browsing does not require Cadence, Cadence Web, a recipe language runtime,
 recipe dependencies, provider credentials, Laya, or Ollama. The launcher and

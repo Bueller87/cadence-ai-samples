@@ -28,6 +28,9 @@ No chat transcript, agent memory, `STATUS.md`, or `TODO.md` is authoritative.
 
 ## Architecture map
 
+- [concepts/](../concepts/) is an experimental top-level teaching track for
+  small, numbered, independently runnable examples, distinct from `recipes/`
+  and not discovered by the Local Samples Explorer.
 - [recipes/](../recipes/) contains independently runnable, copyable Cadence
   examples. Recipes do not import one another.
 - [models.yaml](../models.yaml) and [classifiers.yaml](../classifiers.yaml) are
@@ -46,6 +49,7 @@ No chat transcript, agent memory, `STATUS.md`, or `TODO.md` is authoritative.
 
 ## Canonical specifications
 
+- [Concepts teaching track](../concepts/SPEC.md)
 - [Agent Handoffs trip planning](../recipes/agent-handoffs/SPEC.md)
 - [Auto Research briefing](../recipes/auto-research/SPEC.md)
 - [StreamWave ticket routing](../recipes/ticket-routing/SPEC.md)
@@ -64,6 +68,7 @@ centralize documentation.
 - [Contribution workflow cheat sheet](../WORKFLOW.md)
 - [KubeCon NA 2026 ContribFest participant guide](../CONTRIBFEST.md)
 - [KubeCon NA 2026 setup, tasks and agenda](../contribfest/kubecon-na-2026/README.md)
+- [Concepts README](../concepts/README.md)
 - [Agent Handoffs README](../recipes/agent-handoffs/README.md)
 - [Auto Research README](../recipes/auto-research/README.md)
 - [Ticket routing README](../recipes/ticket-routing/README.md)
