@@ -2,6 +2,26 @@
 
 `cadence-ai-samples` is a collection of independently runnable AI workflow examples built with [Cadence](https://cadenceworkflow.io/) durable workflow orchestration.
 
+## Start here
+
+If you are new to this repository, follow this two-step path before exploring the rest of the catalog:
+
+1. **Introductory example — [Human in the Loop](recipes/human-in-the-loop/README.md):** Run a compact offline mock workflow that demonstrates an agent model call Activity, a durable human approval pause, and resumption without AI provider credentials.
+2. **Recovery demonstration — [Incident Triage](recipes/incident-triage/README.md):** Observe what happens when Workers stop mid-run, how replay reuses completed Activity results recorded in Workflow history, and how that compares with a plain-asyncio agent.
+
+### Start local Cadence and register the domain
+
+Every recipe runs against a local Cadence server using the `cadence-ai-samples` domain. A fresh local server does not create that domain automatically, and this repository does not automate domain registration; run it once manually after starting Cadence.
+
+From a separate clone of [cadence-workflow/cadence](https://github.com/cadence-workflow/cadence):
+
+```bash
+docker compose -f docker/docker-compose.yml up -d
+cadence --domain cadence-ai-samples domain register
+```
+
+Cadence Web is normally available at <http://localhost:8088>. Once the server is running and the domain is registered, continue with [Human in the Loop](recipes/human-in-the-loop/README.md).
+
 ## Explore the samples
 
 ```bash
@@ -36,15 +56,11 @@ selection, preparation, warm-up, and run-link behavior.
 
 ## Run a recipe
 
-The flagship [Ticket Routing](recipes/ticket-routing/README.md) recipe provides
-a visual mock path with synthetic tickets and no provider key. Its runbook
-contains the commands for starting Cadence, preparing the implementation, and
-running the Worker and Workflow.
-
 Browse the current recipe runbooks directly:
 
-- [Ticket Routing](recipes/ticket-routing/README.md), the flagship mock path
-- [Human in the Loop](recipes/human-in-the-loop/README.md)
+- [Human in the Loop](recipes/human-in-the-loop/README.md), recommended introductory offline mock tutorial
+- [Incident Triage](recipes/incident-triage/README.md), Worker-interruption recovery rehearsal and plain-asyncio comparison
+- [Ticket Routing](recipes/ticket-routing/README.md), Go/SystemOne ticket classification and routing with a visual mock path
 - [Recurring AI Watch](recipes/recurring-ai-watch/README.md)
 - [Agent Handoffs](recipes/agent-handoffs/README.md)
 - [Auto Research](recipes/auto-research/README.md)
@@ -58,7 +74,8 @@ Running a selected recipe has additional requirements:
 - The baseline pull-request workflow uses Python 3.12.
 
 Recipes use the `cadence-ai-samples` domain and need a reachable local Cadence
-server. Cadence endpoint protocols and ports differ by SDK, so follow the
+server (see [Start local Cadence and register the domain](#start-local-cadence-and-register-the-domain)).
+Cadence endpoint protocols and ports differ by SDK, so follow the
 selected recipe README instead of assuming one frontend port. Cadence Web is
 optional for browsing, but required for walkthroughs that use Queries, Signals,
 exact-run links, or Custom Workflow Controls.

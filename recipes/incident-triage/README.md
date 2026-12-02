@@ -19,16 +19,50 @@ Mock mode uses a deterministic synthetic planner. The inventory wrong turn is a
 deliberately scripted teaching scenario, separate from the production example.
 Live mode calls a local model. No paid API or production data is used.
 
+## Recovery demonstration at a glance
+
+This recipe is the recommended follow-up after
+[Human in the Loop](../human-in-the-loop/README.md) when you want to observe why
+durable execution matters across a Worker interruption:
+
+- **Before interruption:** The Workflow runs initial setup lookups (including
+  automatic retry of a temporary HTTP 429 on gateway logs), incorporates
+  operator guidance and a changed brief, and pauses in `AWAITING_APPROVAL`.
+- **While no Worker is running:** Every Worker process is stopped during the
+  approval wait. The Workflow remains open in Cadence with its recorded event
+  history intact, and no Activity runs during the zero-worker interval.
+- **After restart:** Replacement Workers pick up the open Run, replay Workflow
+  history to restore state, process the approval Signal, and write one keyed
+  conclusion.
+
+**Recovery boundary:** Workflow replay reuses completed Activity results already
+recorded in Workflow history instead of re-executing them. An Activity that did
+not complete before an interruption may be retried according to its retry
+policy, and external side effects still require an idempotency key (such as the
+keyed conclusion write in this recipe).
+
+Jump directly to the two recovery demonstrations once your environment is
+prepared:
+
+- [Run the durability rehearsal](#run-the-durability-rehearsal) for the
+  self-checking Worker-kill, restart, and approval verification (plus the five
+  bounded failure/ending variants).
+- [Compare raw asyncio with Cadence](#compare-raw-asyncio-with-cadence) to run
+  the plain-asyncio baseline beside local Cadence and inspect repeated-work
+  counters.
+
 ## Requirements
 
 - Python 3.12 or 3.13.
 - The published `cadence-python-client` 0.4.1 release.
-- Cadence at `localhost:7833` with domain `cadence-ai-samples` for Worker,
-  rehearsal, variant, and comparison commands.
+- A local Cadence server at `localhost:7833` with the `cadence-ai-samples`
+  domain registered for Worker, rehearsal, variant, and comparison commands.
+  Follow the canonical setup and one-time manual domain registration steps in
+  [Start local Cadence and register the domain](../../README.md#start-local-cadence-and-register-the-domain).
 
 ## Setup and offline tests
 
-From this directory:
+From `recipes/incident-triage/python/bare`:
 
 ```bash
 ./run.sh setup
