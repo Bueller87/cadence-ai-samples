@@ -176,15 +176,15 @@ From `concepts/agent-isolation/01-openai-agents/`:
 
 ## References
 
-Source files in shortest reading order:
+Source files grouped by where they run:
 
-| File | Where | Role |
+| Where | File | Role |
 | --- | --- | --- |
-| [`workflow.py`](workflow.py) | Host | `IsolatedGreetingWorkflow` and `build_registry` |
-| [`activity.py`](activity.py) | Host | Enclosing `run_isolated_agent` Activity (`sbx` create, policy, exec, `try`/`finally` cleanup) |
-| [`sandbox_agent.py`](sandbox_agent.py) | Sandbox microVM | OpenAI Agents SDK greeting script calling host Ollama (`llama3.2`, tracing disabled) |
-| [`Dockerfile`](Dockerfile), [`requirements-sandbox.txt`](requirements-sandbox.txt) | Image build | Local sandbox image and pinned container dependencies |
-| [`worker.py`](worker.py), [`start.py`](start.py) | Host | Fixed zero-option Worker and Workflow starter |
+| **Host** | [`workflow.py`](workflow.py) | `IsolatedGreetingWorkflow` and `build_registry` |
+| **Host** | [`activity.py`](activity.py) | Enclosing `run_isolated_agent` Activity (`sbx` create, policy, exec, `try`/`finally` cleanup) |
+| **Host** | [`worker.py`](worker.py), [`start.py`](start.py) | Fixed zero-option Worker and Workflow starter |
+| **Sandbox microVM** | [`sandbox_agent.py`](sandbox_agent.py) | OpenAI Agents SDK greeting script calling host Ollama (`llama3.2`, tracing disabled) |
+| **Image build** | [`Dockerfile`](Dockerfile), [`requirements-sandbox.txt`](requirements-sandbox.txt) | Local sandbox image and pinned container dependencies |
 
 Documentation:
 
