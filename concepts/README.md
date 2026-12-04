@@ -39,6 +39,12 @@ This table of contents lists only checked-in Concept examples.
   Minimal OpenAI Agents tool-calling loop on Cadence Python using a
   deterministic `Model` adapter and one synthetic lookup Activity.
 
+### Agent isolation
+
+- [01-openai-agents](agent-isolation/01-openai-agents/README.md):
+  Minimal OpenAI Agents SDK greeting running inside a Docker Sandbox microVM
+  managed by one host Cadence Activity against local Ollama (`llama3.2`).
+
 When an approved example is added, removed, renamed, or moved, update this
 table of contents and any affected neighboring example README links in the same
 change (see [SPEC.md](SPEC.md)).
