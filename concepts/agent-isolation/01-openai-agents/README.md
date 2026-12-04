@@ -75,7 +75,14 @@ async def run_isolated_agent(prompt: str) -> str:
         return greeting
     finally:
         if created:
-            await _run_sbx("rm", "--force", sandbox_name)
+            try:
+                await _run_sbx("rm", "--force", sandbox_name)
+            except RuntimeError as cleanup_error:
+                logger.warning(
+                    "Sandbox cleanup failed for %s: %s",
+                    sandbox_name,
+                    cleanup_error,
+                )
 ```
 
 How this Activity runs:
@@ -84,7 +91,7 @@ How this Activity runs:
 | --- | --- | --- |
 | **Runtime** | Docker Desktop builds and exports [`Dockerfile`](Dockerfile); `sbx` boots it in an isolated microVM with its own Linux kernel. | Running inside a host Docker container. |
 | **Isolation** | Mountless, no host skills or MCP, tracing off, and only `POST localhost:11434/v1/chat/completions` allowed via `host.docker.internal`. | Proof against sandbox escapes. |
-| **Retries & opacity** | Cadence records only the enclosing Activity input/result; retries boot a fresh microVM and rerun the whole call. | Resuming internal agent turns. |
+| **Retries & opacity** | Cadence records only the enclosing Activity input/result. No retry policy is configured in this minimal sample; when retries are enabled, each retry boots a fresh microVM and reruns the whole call. | Resuming internal agent turns. |
 | **Cleanup** | `try`/`finally` removes the microVM on normal exit or ordinary failure. | Host Worker-crash recovery. |
 
 ## Running the Sample
@@ -94,7 +101,7 @@ From `concepts/agent-isolation/01-openai-agents/`:
 1. Build the local agent image and import it into `sbx`:
 
    ```bash
-   docker build --platform linux/arm64 -t cadence-concept-agent-isolation-01:local .
+   docker build -t cadence-concept-agent-isolation-01:local .
    docker image save cadence-concept-agent-isolation-01:local \
      -o /tmp/cadence-concept-agent-isolation-01.tar
    sbx --no-input template load /tmp/cadence-concept-agent-isolation-01.tar
@@ -108,8 +115,7 @@ From `concepts/agent-isolation/01-openai-agents/`:
    plain `docker build` line above:
 
    ```bash
-   docker build --platform linux/arm64 \
-     --secret id=pip_cert,src=/path/to/proxy-ca.pem \
+   docker build --secret id=pip_cert,src=/path/to/proxy-ca.pem \
      -t cadence-concept-agent-isolation-01:local .
    ```
 
@@ -161,12 +167,12 @@ From `concepts/agent-isolation/01-openai-agents/`:
      --method POST --path /v1/chat/completions localhost:11434
    sbx --no-input inspect cadence-concept-01-check
    sbx --no-input policy ls --sandbox cadence-concept-01-check
-   sbx --no-input policy eval --sandbox cadence-concept-01-check \
-     network POST http://localhost:11434/v1/chat/completions
-   sbx --no-input policy eval --sandbox cadence-concept-01-check \
-     network GET http://localhost:11434/api/tags
-   sbx --no-input policy eval --sandbox cadence-concept-01-check \
-     network api.openai.com:443
+   sbx --no-input policy check http --sandbox cadence-concept-01-check \
+     --method POST http://localhost:11434/v1/chat/completions
+   sbx --no-input policy check http --sandbox cadence-concept-01-check \
+     --method GET http://localhost:11434/api/tags
+   sbx --no-input policy check network --sandbox cadence-concept-01-check \
+     api.openai.com:443
    sbx --no-input rm --force cadence-concept-01-check
    ```
 

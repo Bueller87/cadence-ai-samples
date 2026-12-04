@@ -1,9 +1,12 @@
 """Host Cadence Activity managing one isolated Docker Sandbox microVM via sbx."""
 
 import asyncio
+import logging
 import uuid
 
 from cadence import activity
+
+logger = logging.getLogger(__name__)
 
 RUN_ISOLATED_AGENT_ACTIVITY = "concept.run_isolated_agent"
 SANDBOX_IMAGE = "cadence-concept-agent-isolation-01:local"
@@ -79,4 +82,11 @@ async def run_isolated_agent(prompt: str) -> str:
         return greeting
     finally:
         if created:
-            await _run_sbx("rm", "--force", sandbox_name)
+            try:
+                await _run_sbx("rm", "--force", sandbox_name)
+            except RuntimeError as cleanup_error:
+                logger.warning(
+                    "Sandbox cleanup failed for %s: %s",
+                    sandbox_name,
+                    cleanup_error,
+                )
