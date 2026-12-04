@@ -33,8 +33,11 @@ they need.
 
 This table of contents lists only checked-in Concept examples.
 
-No Concept examples have landed yet. If you want to run a sample today, begin
-with the introductory Recipe path in [Start here](../README.md#start-here).
+### Agent tool calls
+
+- [01-scripted-openai-agents](agent-tool-calls/01-scripted-openai-agents/README.md):
+  Minimal OpenAI Agents tool-calling loop on Cadence Python using a
+  deterministic `Model` adapter and one synthetic lookup Activity.
 
 When an approved example is added, removed, renamed, or moved, update this
 table of contents and any affected neighboring example README links in the same
