@@ -45,23 +45,32 @@ concepts/<topic>/<NN-short-name>/
 - Configuration options, catalogs (`models.yaml`, `classifiers.yaml`),
   providers, external services, abstractions, and additional dependencies
   appear only when that numbered example specifically teaches them.
+- Numbered Concept examples do **not** require unit tests or local-server test
+  harnesses by default; add tests only when a specific example has non-trivial
+  logic that genuinely warrants them.
 
 ## Per-example documentation and optional specifications
 
-Every numbered example must include a concise `README.md` that explains:
+Every numbered example must include a concise `README.md` with these sections
+in order:
 
-- what the example teaches;
-- exact prerequisites (either stated directly or linked to the shared local
-  Cadence and domain-registration guidance in
-  [Start local Cadence and register the domain](README.md#start-local-cadence-and-register-the-domain));
-- exact commands to run the example;
-- expected observations; and
-- the shortest source-reading path.
+1. `## Prerequisites` — exact prerequisites, either stated directly or linked
+   to the shared local Cadence and domain-registration guidance in
+   [Start local Cadence and register the domain](README.md#start-local-cadence-and-register-the-domain).
+2. `## How It Works` — focused on the example's single teaching point,
+   including a short code snippet showing where it happens and a direct link to
+   the actual source file.
+3. `## Running the Sample` — exact setup and run commands plus expected
+   observations (such as the Cadence Web result and Activity history).
+4. `## References` — concise links to relevant Cadence/SDK documentation and
+   the example's source files (in reading order).
+5. `## Next Sample` — included only when the next numbered example exists
+   (consistent with the neighboring-link rule below).
 
 A numbered example does **not** require its own `SPEC.md` by default. Add a
 per-example specification only when the example's behavior is complex enough to
-need a durable contract beyond this specification, its README, its source and
-tests, and its approved GitHub Issue.
+need a durable contract beyond this specification, its README, its source (and
+any tests), and its approved GitHub Issue.
 
 ## Table-of-contents and neighboring-link maintenance
 
@@ -109,4 +118,6 @@ This track intentionally does not add a dedicated enforcement script here.
   `models.yaml`, or `classifiers.yaml`.
 - Adding shared runtime helpers, generators, manifests, or validation tooling.
 - Requiring a colocated `SPEC.md` for every numbered example.
+- Requiring unit tests or local-server test harnesses for every numbered
+  example.
 - Adding an ADR while the track remains experimental.
