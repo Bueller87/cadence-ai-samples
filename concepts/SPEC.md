@@ -57,15 +57,28 @@ in order:
 1. `## Prerequisites` — exact prerequisites, either stated directly or linked
    to the shared local Cadence guidance in
    [Start local Cadence](README.md#start-local-cadence).
-2. `## How It Works` — focused on the example's single teaching point,
-   including a short code snippet showing where it happens and a direct link to
-   the actual source file.
-3. `## Running the Sample` — exact setup and run commands plus expected
-   observations (such as the Cadence Web result and Activity history).
-4. `## References` — concise links to relevant Cadence/SDK documentation and
+2. `## How It Works`: focused on the example's single teaching point,
+   including an editable Mermaid diagram directly in the README, a short code
+   snippet showing where the teaching point happens, and a direct link to the
+   actual source file. Each diagram should present a concise overview of the
+   example's main teaching point using short role names and brief connection
+   labels, show only the execution locations and boundaries needed for the
+   lesson, leave filenames, class names, CLI commands, full URLs, and detailed
+   dispatch mechanics in the surrounding text, and be reviewed for readability
+   at normal README width.
+3. `## Running the Sample`: exact setup, run, and verification commands plus
+   expected observations (such as the Cadence Web result and Activity history).
+   Each setup or verification command must be preceded by a short purpose
+   statement, and each verification command must also state the expected
+   observation.
+4. `## References`: concise links to relevant Cadence/SDK documentation and
    the example's source files (in reading order).
-5. `## Next Sample` — included only when the next numbered example exists
+5. `## Next Sample`: included only when the next numbered example exists
    (consistent with the neighboring-link rule below).
+
+All diagrams, command explanations, and prose in Concept READMEs must match the
+actual checked-in source. These documentation requirements apply only to
+numbered examples under `concepts/` and do not govern `recipes/`.
 
 A numbered example does **not** require its own `SPEC.md` by default. Add a
 per-example specification only when the example's behavior is complex enough to
