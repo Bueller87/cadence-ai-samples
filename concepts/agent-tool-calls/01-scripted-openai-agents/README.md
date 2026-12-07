@@ -14,6 +14,19 @@ OpenAI Agents tool calling (`Agent`, `Runner`, `function_tool`, `Model`, and
 
 ## How It Works
 
+```mermaid
+flowchart LR
+  Workflow["Workflow"] --> Turn1
+
+  subgraph activities [Cadence Activities]
+    Turn1["Model turn 1"] --> Lookup["Order lookup"] --> Turn2["Model turn 2"]
+  end
+
+  Model["Scripted model<br/>(no external inference)"]
+  Turn1 -.-> Model
+  Turn2 -.-> Model
+```
+
 In [`workflow.py`](workflow.py), a Cadence Activity (`lookup_order_status`) is
 passed directly to an OpenAI Agents `Agent` via `function_tool`:
 
@@ -69,24 +82,27 @@ Agents and Cadence integration with zero provider calls or credentials.
 
 From `concepts/agent-tool-calls/01-scripted-openai-agents/`:
 
+Create the local Python virtual environment and install the sample package:
+
 ```bash
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -e .
 ```
 
-Start the Worker in terminal 1 and leave it running:
+Start the Cadence Worker in terminal 1 so it polls the sample task list, and
+leave it running:
 
 ```bash
 .venv/bin/python worker.py
 ```
 
-In terminal 2 (from the same directory), start one Workflow run:
+In terminal 2 (from the same directory), start one Workflow run (expected
+observation: `start.py` prints the generated `workflow_id` and `run_id` and
+exits):
 
 ```bash
 .venv/bin/python start.py
 ```
-
-`start.py` prints the generated `workflow_id` and `run_id` and exits.
 
 Open Cadence Web at <http://localhost:8088>, select the `default`
 domain, and open the run matching the printed `workflow_id` and `run_id`:

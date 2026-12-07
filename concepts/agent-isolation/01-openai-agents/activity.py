@@ -39,16 +39,11 @@ async def run_isolated_agent(prompt: str) -> str:
         # Omit workspace paths, mounts, shared skills, and host MCP servers.
         await _run_sbx(
             "create",
-            "--name",
-            sandbox_name,
-            "--template",
-            SANDBOX_IMAGE,
-            "--pull",
-            "never",
-            "--skills",
-            "off",
-            "--static-mcp",
-            "none",
+            "--name", sandbox_name,
+            "--template", SANDBOX_IMAGE,
+            "--pull", "never",
+            "--skills", "off",
+            "--static-mcp", "none",
             "--no-progress",
             "shell",
         )
@@ -56,25 +51,16 @@ async def run_isolated_agent(prompt: str) -> str:
 
         # Allow only the host Ollama chat-completions endpoint for this sandbox.
         await _run_sbx(
-            "policy",
-            "allow",
-            "network",
-            "--sandbox",
-            sandbox_name,
-            "--method",
-            "POST",
-            "--path",
-            OLLAMA_CHAT_PATH,
+            "policy", "allow", "network",
+            "--sandbox", sandbox_name,
+            "--method", "POST",
+            "--path", OLLAMA_CHAT_PATH,
             OLLAMA_HOST,
         )
 
         output = await _run_sbx(
-            "exec",
-            "--no-progress",
-            sandbox_name,
-            "python",
-            "/app/sandbox_agent.py",
-            prompt,
+            "exec", "--no-progress", sandbox_name,
+            "python", "/app/sandbox_agent.py", prompt,
         )
         greeting = output.strip()
         if not greeting:
