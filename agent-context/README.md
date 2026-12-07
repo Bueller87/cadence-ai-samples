@@ -44,7 +44,8 @@ No chat transcript, agent memory, `STATUS.md`, or `TODO.md` is authoritative.
 - [tools/explorer/](../tools/explorer/) is a loopback-only companion that reads
   this checkout, checks local dependencies, previews commands, and exposes only
   bounded explicit actions.
-- All samples use the Cadence domain `cadence-ai-samples`.
+- Recipes use the Cadence domain `cadence-ai-samples`; Concepts use the built-in
+  `default` domain.
 - External and nondeterministic calls belong in Activities, never Workflow code.
 
 ## Canonical specifications

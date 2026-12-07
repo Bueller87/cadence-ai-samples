@@ -10,7 +10,7 @@ from cadence.worker import Worker
 from workflow import build_registry
 
 TARGET = "localhost:7833"
-DOMAIN = "cadence-ai-samples"
+DOMAIN = "default"
 TASK_LIST = "concept-01-agent-isolation"
 
 

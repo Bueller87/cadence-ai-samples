@@ -10,19 +10,17 @@ described in the [project README](../README.md#explore-the-samples).
 Contributors authoring or updating Concept examples should follow
 [SPEC.md](SPEC.md).
 
-## Start local Cadence and register the domain
+## Start local Cadence
 
-Examples that run against Cadence use a local Cadence server and the
-`cadence-ai-samples` domain. A fresh local server does not create that domain
-automatically, and this repository does not automate domain registration; run
-it once manually after starting Cadence.
+Examples that run against Cadence use a local Cadence server and its built-in
+`default` domain, which stock local Cadence creates automatically on startup (no
+manual domain registration required).
 
 From a separate clone of
 [cadence-workflow/cadence](https://github.com/cadence-workflow/cadence):
 
 ```bash
 docker compose -f docker/docker-compose.yml up -d
-cadence --domain cadence-ai-samples domain register
 ```
 
 Cadence Web is normally available at <http://localhost:8088>. Individual
@@ -43,7 +41,7 @@ This table of contents lists only checked-in Concept examples.
 
 - [01-openai-agents](agent-isolation/01-openai-agents/README.md):
   Minimal OpenAI Agents SDK greeting running inside a Docker Sandbox microVM
-  managed by one host Cadence Activity against local Ollama (`llama3.2`).
+  managed by one host Cadence Activity against local Ollama (`qwen2.5:0.5b`).
 
 When an approved example is added, removed, renamed, or moved, update this
 table of contents and any affected neighboring example README links in the same

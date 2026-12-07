@@ -10,7 +10,7 @@ from cadence.contrib.pydantic import PydanticDataConverter
 from workflow import WORKFLOW
 
 TARGET = "localhost:7833"
-DOMAIN = "cadence-ai-samples"
+DOMAIN = "default"
 TASK_LIST = "concept-01-scripted-openai-agents"
 QUESTION = "Where is order 123?"
 
