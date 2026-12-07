@@ -7,9 +7,9 @@ OpenAI Agents tool calling (`Agent`, `Runner`, `function_tool`, `Model`, and
 ## Prerequisites
 
 - Python 3.12 or 3.13.
-- A local Cadence server at `localhost:7833` with the `cadence-ai-samples`
-  domain registered, plus Cadence Web at <http://localhost:8088>. Follow
-  [Start local Cadence and register the domain](../../README.md#start-local-cadence-and-register-the-domain).
+- A local Cadence server at `localhost:7833` (using the built-in `default`
+  domain), plus Cadence Web at <http://localhost:8088>. Follow
+  [Start local Cadence](../../README.md#start-local-cadence).
 - No AI provider, API key, or network inference access is required.
 
 ## How It Works
@@ -88,7 +88,7 @@ In terminal 2 (from the same directory), start one Workflow run:
 
 `start.py` prints the generated `workflow_id` and `run_id` and exits.
 
-Open Cadence Web at <http://localhost:8088>, select the `cadence-ai-samples`
+Open Cadence Web at <http://localhost:8088>, select the `default`
 domain, and open the run matching the printed `workflow_id` and `run_id`:
 
 - **Completed Workflow result:**

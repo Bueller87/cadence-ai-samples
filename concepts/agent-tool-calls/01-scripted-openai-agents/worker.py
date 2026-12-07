@@ -11,7 +11,7 @@ from scripted_model import scripted_model_activities
 from workflow import build_registry
 
 TARGET = "localhost:7833"
-DOMAIN = "cadence-ai-samples"
+DOMAIN = "default"
 TASK_LIST = "concept-01-scripted-openai-agents"
 
 

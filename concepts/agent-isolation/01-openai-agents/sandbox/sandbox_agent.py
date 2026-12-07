@@ -16,7 +16,7 @@ from agents import (
 from openai import AsyncOpenAI
 
 OLLAMA_BASE_URL = "http://host.docker.internal:11434/v1"
-MODEL = "llama3.2"
+MODEL = "qwen2.5:0.5b"
 
 
 async def main(prompt: str) -> None:

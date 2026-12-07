@@ -55,8 +55,8 @@ Every numbered example must include a concise `README.md` with these sections
 in order:
 
 1. `## Prerequisites` — exact prerequisites, either stated directly or linked
-   to the shared local Cadence and domain-registration guidance in
-   [Start local Cadence and register the domain](README.md#start-local-cadence-and-register-the-domain).
+   to the shared local Cadence guidance in
+   [Start local Cadence](README.md#start-local-cadence).
 2. `## How It Works` — focused on the example's single teaching point,
    including a short code snippet showing where it happens and a direct link to
    the actual source file.
