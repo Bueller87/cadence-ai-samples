@@ -1,0 +1,11 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: cadence-concept-01-b
+networking:
+  disableDefaultCNI: true
+  # Avoid 192.168.0.0/16 because Docker Desktop resolves host.docker.internal
+  # to 192.168.65.254; a non-overlapping podSubnet lets Calico NAT egress to it.
+  podSubnet: "10.244.0.0/16"
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.36.4@sha256:099e049362a1526b2db71494e1947aae99bd16290d7c895f2b7ea312e3cbfaed

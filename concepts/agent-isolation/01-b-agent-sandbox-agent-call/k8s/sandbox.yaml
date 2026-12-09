@@ -1,0 +1,38 @@
+apiVersion: extensions.agents.x-k8s.io/v1beta1
+kind: SandboxTemplate
+metadata:
+  name: agent-sandbox-greeting
+  namespace: cadence-concept-01-b
+spec:
+  # Outbound and inbound restrictions are enforced by k8s/network-policy.yaml
+  # through Calico rather than controller-managed policies.
+  networkPolicyManagement: Unmanaged
+  podTemplate:
+    metadata:
+      labels:
+        app: concept-01-b-sandbox
+    spec:
+      containers:
+        - name: sandbox
+          image: cadence-concept-agent-isolation-01-b:local
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8888
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 1
+            periodSeconds: 2
+---
+apiVersion: extensions.agents.x-k8s.io/v1beta1
+kind: SandboxWarmPool
+metadata:
+  name: agent-sandbox-greeting-pool
+  namespace: cadence-concept-01-b
+spec:
+  replicas: 0
+  sandboxTemplateRef:
+    name: agent-sandbox-greeting

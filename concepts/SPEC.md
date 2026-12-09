@@ -26,16 +26,37 @@ or restrict approved languages, frameworks, providers, or subject areas.
 
 ## Directory layout and numbered progression
 
-Each topic uses the layout:
+Each topic uses one of two layouts:
 
 ```text
 concepts/<topic>/<NN-short-name>/
+concepts/<topic>/<number>-<letter>-<technology>-<purpose>/
 ```
 
 - Start each topic at `01-*` with the smallest practical runnable,
   hello-world-level example.
 - Each subsequent numbered example introduces one clearly stated major idea
   beyond the previous example.
+- Use `<NN-short-name>` for lessons with a single implementation. Existing
+  `<NN-short-name>` examples remain valid and do not need to be renamed when
+  another topic or lesson adopts variants.
+- Use `<number>-<letter>-<technology>-<purpose>` when multiple permanent
+  implementations of the same lesson coexist side by side, where `<number>`
+  identifies the lesson and `<letter>` identifies an implementation variant
+  within that lesson (for example, `01-a-docker-sandboxes-agent-call` and
+  `01-b-agent-sandbox-agent-call`).
+
+### Variant rules
+
+- **Shared lesson number:** Variants share one lesson number and teach the same
+  idea with different technology. They do not count as "subsequent numbered
+  examples" under the one-new-idea rule.
+- **Sibling references:** Each variant README links to its sibling variants
+  under `## References`.
+- **Next-sample links:** `## Next Sample` in any variant points to the next
+  lesson's first variant, and only when that lesson exists.
+- **Table of contents grouping:** [README.md](README.md) lists all variants of
+  a lesson together.
 
 ## Independent runnability and minimal surface area
 

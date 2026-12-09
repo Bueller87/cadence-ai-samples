@@ -39,9 +39,14 @@ This table of contents lists only checked-in Concept examples.
 
 ### Agent isolation
 
-- [01-openai-agents](agent-isolation/01-openai-agents/README.md):
+- [01-a-docker-sandboxes-agent-call](agent-isolation/01-a-docker-sandboxes-agent-call/README.md):
   Minimal OpenAI Agents SDK greeting running inside a Docker Sandbox microVM
   managed by one host Cadence Activity against local Ollama (`qwen2.5:0.5b`).
+- [01-b-agent-sandbox-agent-call](agent-isolation/01-b-agent-sandbox-agent-call/README.md):
+  Minimal OpenAI Agents SDK greeting running inside a Kubernetes Agent Sandbox
+  Pod on local Kind managed by one host Cadence Activity (`k8s-agent-sandbox`)
+  with Calico `NetworkPolicy` and `ollama-egress-proxy` against local Ollama
+  (`qwen2.5:0.5b`).
 
 When an approved example is added, removed, renamed, or moved, update this
 table of contents and any affected neighboring example README links in the same
