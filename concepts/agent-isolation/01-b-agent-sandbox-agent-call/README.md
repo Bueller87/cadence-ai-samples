@@ -67,8 +67,8 @@ flowchart LR
 
 | Control | What it allows |
 |---|---|
-| [Network rules — Calico](k8s/network-policy.yaml) | Connections to the Ollama proxy and DNS lookups only. |
-| [Request filter — Ollama proxy](k8s/ollama-egress-proxy.yaml) | Only `POST /v1/chat/completions` requests through to Ollama. |
+| [Network rules: Calico](k8s/network-policy.yaml) | Connections to the Ollama proxy and DNS lookups only. |
+| [Request filter: Ollama proxy](k8s/ollama-egress-proxy.yaml) | Only `POST /v1/chat/completions` requests through to Ollama. |
 
 Agent Sandbox manages the sandbox lifecycle; these additional controls enforce its network restrictions.
 
@@ -343,7 +343,7 @@ This environment runs on your computer. The sandbox image has its own Python env
 
 ### Run the Workflow
 
-**Terminal 1 — start the Worker.**
+**Terminal 1: start the Worker.**
 
 The Worker receives Activities from Cadence and manages their sandboxes. Leave it running:
 
@@ -351,7 +351,7 @@ The Worker receives Activities from Cadence and manages their sandboxes. Leave i
 .venv/bin/python worker.py
 ```
 
-**Terminal 2 — submit a prompt.**
+**Terminal 2: submit a prompt.**
 
 Open another terminal in the same sample directory, then run:
 
