@@ -6,7 +6,7 @@
 
 This repository organizes examples into two tracks:
 
-- **[Concepts](concepts/README.md):** An experimental teaching track of very small, numbered, independently runnable examples that introduce one idea at a time from a hello-world starting point.
+- **[Concepts](concepts/README.md):** An new teaching track of very small, numbered, independently runnable examples that introduce one idea at a time from a hello-world starting point.
 - **[Recipes](#run-a-recipe):** Independently runnable, scenario-oriented AI workflow samples. Start with the two-step Recipe path below.
 
 ## Start here

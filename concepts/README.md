@@ -1,6 +1,6 @@
 # Concepts
 
-Concepts is an experimental teaching track made up of very small, numbered,
+Concepts is a teaching track made up of very small, numbered,
 independently runnable examples. Each topic starts at a hello-world level and
 introduces one idea at a time, prioritizing readability over configurability.
 

@@ -1,11 +1,10 @@
 # Concepts teaching track specification
 
-Status: experimental. This document defines the structure and teaching contract
+This document defines the structure and teaching contract
 for the `concepts/` top-level track. Existing Recipe specifications, including
 the [recipe template system specification](../templates/SPEC-Recipe-Templates.md),
 remain authoritative for `recipes/` and do not govern `concepts/` by
-implication. No ADR is added while this track remains experimental; a later
-decision to make the architecture permanent may trigger one.
+implication. 
 
 ## Purpose and Concepts versus Recipes
 
@@ -154,4 +153,3 @@ This track intentionally does not add a dedicated enforcement script here.
 - Requiring a colocated `SPEC.md` for every numbered example.
 - Requiring unit tests or local-server test harnesses for every numbered
   example.
-- Adding an ADR while the track remains experimental.
