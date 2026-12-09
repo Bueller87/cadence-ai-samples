@@ -1,6 +1,6 @@
 # Concept 01-b: Run an Agent in Kubernetes Agent Sandbox
 
-Learn how a Cadence Activity uses the [Agent Sandbox Python SDK](https://github.com/agent-sandbox/python-sdk) to create an isolated environment, run an agent inside it, and remove it afterward.
+Learn how a Cadence Activity uses the [Agent Sandbox Python SDK](https://agent-sandbox.sigs.k8s.io/docs/getting_started/python-sdk-quickstart/) to create an isolated environment, run an agent inside it, and remove it afterward.
 
 The task is deliberately simple: ask an OpenAI agent to write a greeting. This keeps the focus on where the agent runs and what it can access.
 
@@ -8,7 +8,7 @@ The task is deliberately simple: ask an OpenAI agent to write a greeting. This k
 - **On your computer:** Cadence coordinates the workflow, and Ollama provides the model over HTTP.
 - **Across the boundary:** the included network rules allow requests to Ollama’s chat endpoint and block other outbound HTTP requests.
 
-Everything runs on your computer. Unlike the Docker Sandboxes version in sample [01-a](01-a/README.md), this sample uses Kubernetes containers rather than microVMs. The setup walks you through creating the local Kubernetes environment and configuring its network restrictions.
+Everything runs on your computer. Unlike the [Docker Sandboxes sample](../01-a-docker-sandboxes-agent-call/README.md), this Agent Sandbox sample uses Kubernetes containers rather than microVMs. The setup walks you through creating the local Kubernetes environment and configuring its network restrictions.
 
 No OpenAI account or paid inference service is required.
 
@@ -96,7 +96,7 @@ The full implementation includes configuration, readiness timeouts, output check
 
 ### What to notice
 
-- **Isolation:** 01-a uses a microVM with its own kernel; 01-b uses containers sharing the Docker Desktop VM’s Linux kernel.
+- **Isolation:** the Docker Sandboxes sample uses a microVM with its own kernel; this Agent Sandbox sample uses containers sharing the Docker Desktop VM’s Linux kernel.
 - **Cadence history:** records the Activity’s prompt and final greeting; internal agent turns are not separate Activities.
 - **Cleanup:** runs after success or ordinary failure; an abruptly terminated Worker can leave sandbox resources behind.
 
@@ -497,32 +497,25 @@ Deleting the cluster removes its sandbox components and loaded images. Repeat **
 
 ## References
 
-Sibling lesson variant:
+### Related example
 
-- [01-a-docker-sandboxes-agent-call](../01-a-docker-sandboxes-agent-call/README.md):
-  Same greeting lesson running inside a Docker Sandbox microVM with a dedicated
-  guest Linux kernel.
+- [Docker Sandboxes sample](../01-a-docker-sandboxes-agent-call/README.md): runs the same greeting agent in a Docker Sandbox microVM.
 
-Source files in reading order (grouped by where they run):
+### Read the source
 
-| Where | File | Role |
-| --- | --- | --- |
-| **Host** | [`workflow.py`](workflow.py) | `AgentSandboxGreetingWorkflow` and `build_registry` |
-| **Host** | [`activity.py`](activity.py) | Enclosing `run_agent_sandbox_agent` Activity (`SandboxClient` via `asyncio.to_thread`, explicit kube context, `try`/`finally` cleanup) |
-| **Host** | [`worker.py`](worker.py), [`start.py`](start.py) | Fixed zero-option Worker and Workflow starter |
-| **Sandbox Pod** | [`sandbox/sandbox_agent.py`](sandbox/sandbox_agent.py) | OpenAI Agents SDK greeting script calling `ollama-egress-proxy` (`qwen2.5:0.5b`, tracing disabled) |
-| **Sandbox Pod** | [`sandbox/runtime_server.py`](sandbox/runtime_server.py) | Minimal stdlib `http.server` runtime matching Agent Sandbox `v1.0.13` `GET /` and `POST /execute` |
-| **Image build** | [`sandbox/Dockerfile`](sandbox/Dockerfile), [`sandbox/requirements-sandbox.txt`](sandbox/requirements-sandbox.txt) | Local sandbox image and pinned container dependencies |
-| **Kind cluster** | [`k8s/kind-config.yaml`](k8s/kind-config.yaml), [`k8s/sandbox-router.yaml`](k8s/sandbox-router.yaml), [`k8s/namespace.yaml`](k8s/namespace.yaml), [`k8s/ollama-egress-proxy.yaml`](k8s/ollama-egress-proxy.yaml), [`k8s/network-policy.yaml`](k8s/network-policy.yaml), [`k8s/sandbox.yaml`](k8s/sandbox.yaml) | Kind cluster config, pinned inbound router, restricted egress proxy, Calico `NetworkPolicy`, `SandboxTemplate`, and `SandboxWarmPool` |
+| File | Purpose |
+|---|---|
+| [`workflow.py`](workflow.py) | Schedules the Activity and returns its result. |
+| [`activity.py`](activity.py) | Creates the sandbox, runs the agent, and attempts cleanup. |
+| [`sandbox/sandbox_agent.py`](sandbox/sandbox_agent.py) | Runs the OpenAI agent using Ollama. |
+| [`sandbox/runtime_server.py`](sandbox/runtime_server.py) | Executes sandbox commands and returns their output. |
 
-Documentation:
+### Learn more
 
-- [Cadence Workflow](https://cadenceworkflow.io/)
-- [Cadence Server](https://github.com/cadence-workflow/cadence)
-- [Cadence Python Client](https://github.com/cadence-workflow/cadence-python-client)
-- [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/)
-- [Kubernetes SIG Apps Agent Sandbox](https://agent-sandbox.sigs.k8s.io/)
-- [Agent Sandbox Python SDK Quickstart](https://agent-sandbox.sigs.k8s.io/docs/getting_started/python-sdk-quickstart/)
-- [Kind](https://kind.sigs.k8s.io/)
-- [Calico](https://docs.tigera.io/calico/latest/about/)
-- [Ollama](https://ollama.com/)
+| Learn more about... | Reference |
+|---|---|
+| Creating and calling sandboxes from Python | [Agent Sandbox Python SDK quickstart](https://agent-sandbox.sigs.k8s.io/docs/getting_started/python-sdk-quickstart/) |
+| How Agent Sandbox works | [Agent Sandbox documentation](https://agent-sandbox.sigs.k8s.io/) |
+| Controlling network access in Kubernetes| [Kubernetes NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/) |
+| Building and running agents with the OpenAI Agents SDK | [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) |
+| Writing Cadence Workflows, Activities, and Workers in Python | [Cadence Python SDK](https://github.com/cadence-workflow/cadence-python-client) |
