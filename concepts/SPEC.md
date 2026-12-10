@@ -1,11 +1,10 @@
 # Concepts teaching track specification
 
-Status: experimental. This document defines the structure and teaching contract
+This document defines the structure and teaching contract
 for the `concepts/` top-level track. Existing Recipe specifications, including
 the [recipe template system specification](../templates/SPEC-Recipe-Templates.md),
 remain authoritative for `recipes/` and do not govern `concepts/` by
-implication. No ADR is added while this track remains experimental; a later
-decision to make the architecture permanent may trigger one.
+implication. 
 
 ## Purpose and Concepts versus Recipes
 
@@ -26,16 +25,37 @@ or restrict approved languages, frameworks, providers, or subject areas.
 
 ## Directory layout and numbered progression
 
-Each topic uses the layout:
+Each topic uses one of two layouts:
 
 ```text
 concepts/<topic>/<NN-short-name>/
+concepts/<topic>/<number>-<letter>-<technology>-<purpose>/
 ```
 
 - Start each topic at `01-*` with the smallest practical runnable,
   hello-world-level example.
 - Each subsequent numbered example introduces one clearly stated major idea
   beyond the previous example.
+- Use `<NN-short-name>` for lessons with a single implementation. Existing
+  `<NN-short-name>` examples remain valid and do not need to be renamed when
+  another topic or lesson adopts variants.
+- Use `<number>-<letter>-<technology>-<purpose>` when multiple permanent
+  implementations of the same lesson coexist side by side, where `<number>`
+  identifies the lesson and `<letter>` identifies an implementation variant
+  within that lesson (for example, `01-a-docker-sandboxes-agent-call` and
+  `01-b-agent-sandbox-agent-call`).
+
+### Variant rules
+
+- **Shared lesson number:** Variants share one lesson number and teach the same
+  idea with different technology. They do not count as "subsequent numbered
+  examples" under the one-new-idea rule.
+- **Sibling references:** Each variant README links to its sibling variants
+  under `## References`.
+- **Next-sample links:** `## Next Sample` in any variant points to the next
+  lesson's first variant, and only when that lesson exists.
+- **Table of contents grouping:** [README.md](README.md) lists all variants of
+  a lesson together.
 
 ## Independent runnability and minimal surface area
 
@@ -133,4 +153,3 @@ This track intentionally does not add a dedicated enforcement script here.
 - Requiring a colocated `SPEC.md` for every numbered example.
 - Requiring unit tests or local-server test harnesses for every numbered
   example.
-- Adding an ADR while the track remains experimental.

@@ -7,8 +7,8 @@ name = "concept-01-agent-isolation"
 version = "0.0.0"
 requires-python = ">=3.12,<3.14"
 dependencies = [
-    "cadence-python-client @ git+https://github.com/cadence-workflow/cadence-python-client.git@2bc1af4207d20cd99ae64fa1ef82d803905af947",
-    "pydantic==2.12.5",
+    "cadence-python-client==0.4.2",
+    "pydantic==2.14.2",
 ]
 
 [tool.setuptools]

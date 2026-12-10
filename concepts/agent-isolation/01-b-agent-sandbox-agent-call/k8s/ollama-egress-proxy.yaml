@@ -1,0 +1,79 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ollama-egress-proxy-config
+  namespace: cadence-concept-01-b
+data:
+  default.conf: |
+    server {
+        listen 8080;
+
+        location = /v1/chat/completions {
+            limit_except POST {
+                deny all;
+            }
+            proxy_pass http://host.docker.internal:11434/v1/chat/completions;
+            proxy_http_version 1.1;
+            proxy_set_header Host localhost:11434;
+            proxy_set_header Connection "";
+            proxy_read_timeout 180s;
+        }
+
+        location / {
+            return 403;
+        }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ollama-egress-proxy
+  namespace: cadence-concept-01-b
+  labels:
+    app: ollama-egress-proxy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ollama-egress-proxy
+  template:
+    metadata:
+      labels:
+        app: ollama-egress-proxy
+    spec:
+      containers:
+        - name: nginx
+          # Multi-arch index digest:
+          # sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+          image: nginx:1.27.5-alpine
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          volumeMounts:
+            - name: nginx-config
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: default.conf
+              readOnly: true
+      volumes:
+        - name: nginx-config
+          configMap:
+            name: ollama-egress-proxy-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ollama-egress-proxy
+  namespace: cadence-concept-01-b
+  labels:
+    app: ollama-egress-proxy
+spec:
+  type: ClusterIP
+  selector:
+    app: ollama-egress-proxy
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      protocol: TCP

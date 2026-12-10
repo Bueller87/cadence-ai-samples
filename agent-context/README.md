@@ -28,7 +28,7 @@ No chat transcript, agent memory, `STATUS.md`, or `TODO.md` is authoritative.
 
 ## Architecture map
 
-- [concepts/](../concepts/) is an experimental top-level teaching track for
+- [concepts/](../concepts/) is a top-level teaching track for
   small, numbered, independently runnable examples, distinct from `recipes/`
   and not discovered by the Local Samples Explorer.
 - [recipes/](../recipes/) contains independently runnable, copyable Cadence

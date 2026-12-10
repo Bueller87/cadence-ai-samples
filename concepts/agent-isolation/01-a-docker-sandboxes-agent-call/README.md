@@ -1,4 +1,4 @@
-# Concept 01: Isolated OpenAI Agents run in a Docker Sandbox
+# Concept 01-a: Isolated OpenAI Agents run in a Docker Sandbox
 
 **What you will learn:** how to run an OpenAI Agents SDK agent inside a fresh
 Docker Sandbox microVM managed by one host Cadence Activity, with local Ollama
@@ -148,7 +148,7 @@ microVM isolation does not keep Activity payloads out of Cadence history.
 
 ## Running the Sample
 
-Run all commands below from `concepts/agent-isolation/01-openai-agents/`.
+Run all commands below from `concepts/agent-isolation/01-a-docker-sandboxes-agent-call/`.
 
 ### Prepare the sandbox image
 
@@ -327,6 +327,13 @@ sandbox escape test. Do not reset or overwrite an existing global policy.
 </details>
 
 ## References
+
+Sibling lesson variant:
+
+- [01-b-agent-sandbox-agent-call](../01-b-agent-sandbox-agent-call/README.md):
+  Same greeting lesson running inside a Kubernetes Agent Sandbox Pod on local
+  Kind (shared Linux VM kernel) with Calico `NetworkPolicy` and
+  `ollama-egress-proxy`.
 
 Source files in reading order (grouped by where they run):
 
